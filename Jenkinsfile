@@ -27,5 +27,15 @@ pipeline {
 				}
 			}
 		}
+
+		stage('SonarQube') {
+		    steps{
+				dir('backend'){
+				    withSonarQubeEnv('sonarqube'){
+						sh 'mvn -B sonar:sonar -Dsonar.projectKey=3C-ACC1-MedYassinBenAoun'
+					}
+				}	
+			}
+		}
 	}
 }
