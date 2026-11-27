@@ -3,6 +3,7 @@ pipeline {
 
 	environment {
 		SPRING_DATASOURCE_URL = 'jdbc:mysql://mysql-db:3306/test_db?createDatabaseIfNotExist=true'
+		IMAGE_NAME = 'xyasscoderx/medyassinebenaoun-3c-acc1-gestionprojets'
 	}
 
 	stages{
@@ -15,7 +16,7 @@ pipeline {
 		stage('Build'){
 		    steps {
 				dir('backend'){
-				    sh 'mvn -B clean compile'
+				    sh 'mvn -B clean package -DskipTests'
 				}
 			}
 		}
@@ -37,5 +38,21 @@ pipeline {
 				}
 			}
 		}
+		stage('Docker Build') {             
+                        steps {
+                                dir('backend') {
+                                        sh 'docker build -t $IMAGE_NAME:latest .'
+                                }
+                        }
+                }
+		
+                stage('Docker Push') {              
+                        steps {
+                                withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                                        sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
+                                        sh 'docker push $IMAGE_NAME:latest'
+                                }
+                        }
+                }
 	}
 }
