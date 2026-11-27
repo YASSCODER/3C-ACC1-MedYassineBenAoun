@@ -32,9 +32,9 @@ pipeline {
 		    steps{
 				dir('backend'){
 				    withSonarQubeEnv('sonarqube'){
-						sh 'mvn -B sonar:sonar -Dsonar.projectKey=3C-ACC1-MedYassinBenAoun'
+						sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=3C-ACC1-MedYassineBenAoun'
 					}
-				}	
+				}
 			}
 		}
 	}
