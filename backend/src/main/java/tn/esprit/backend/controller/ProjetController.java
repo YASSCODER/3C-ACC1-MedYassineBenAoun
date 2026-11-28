@@ -1,5 +1,6 @@
 package tn.esprit.backend.controller;
 
+import tn.esprit.backend.dto.ProjetRequest;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.backend.entity.Projet;
@@ -10,19 +11,19 @@ import java.util.List;
 @RestController
 @RequestMapping("/projet")
 @AllArgsConstructor
-@CrossOrigin("*")
+@CrossOrigin("http://localhost:4200")
 public class ProjetController {
 
     IProjetService projetService;
 
     @PostMapping("/add")
-    public Projet addProjet(@RequestBody Projet projet) {
-        return projetService.addProjet(projet);
+    public Projet addProjet(@RequestBody ProjetRequest projetRequest) {
+        return projetService.addProjet(projetRequest.toEntity());
     }
 
     @PutMapping("/update")
-    public Projet updateProjet(@RequestBody Projet projet) {
-        return projetService.updateProjet(projet);
+    public Projet updateProjet(@RequestBody ProjetRequest projetRequest) {
+        return projetService.updateProjet(projetRequest.toEntity());
     }
 
     @DeleteMapping("/delete/{id}")
